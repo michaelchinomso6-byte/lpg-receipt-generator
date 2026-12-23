@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#123f36"><meta name="description" content="Generate and print LPG sales receipts for CM LPG DEMO.">
+<title>CM LPG DEMO | Receipts</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<style>
+:root{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#20352f;background:#f2f5f2;line-height:1.45;--green:#123f36;--accent:#e5f1e8;--muted:#64736b}
+*{box-sizing:border-box}body{margin:0}button,input{font:inherit}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.45}button:focus-visible,input:focus-visible{outline:3px solid #ca9a46;outline-offset:2px}
+header{background:var(--green);color:white;padding:20px max(20px,calc((100vw - 1040px)/2));display:flex;align-items:center;gap:13px}
+.brand-icon{width:44px;height:44px;background:#d7efc7;color:var(--green);border-radius:12px;display:grid;place-items:center;font-size:25px;font-weight:800;flex:none}
+.brand{font-size:clamp(15px,3vw,20px);font-weight:800;letter-spacing:.02em}.sub{font-size:13px;color:#c0d7ca}.head-info{margin-left:auto;font-size:13px;white-space:nowrap;display:flex;align-items:center;gap:6px}.dot{width:8px;height:8px;border-radius:50%;background:#a5e099;display:inline-block}
+main{max-width:1080px;margin:0 auto;padding:30px 20px 42px}.intro{margin-bottom:24px}h1{font-size:clamp(25px,5vw,34px);margin:0 0 5px;letter-spacing:-.035em}.intro p{color:var(--muted);margin:0;font-size:15px}
+.layout{display:grid;grid-template-columns:1.2fr .85fr;gap:22px;align-items:start}.card{background:white;border:1px solid #dce4dd;border-radius:18px;padding:24px;box-shadow:0 3px 15px #193a2810}.section-title{font-size:17px;margin:0 0 18px;font-weight:750}label,legend{font-size:14px;font-weight:700;display:block;margin-bottom:8px}fieldset{margin:0;padding:0;border:0;min-width:0}
+.input-wrap{display:flex;align-items:center;border:1.5px solid #d5ded6;background:#fbfcfb;border-radius:11px;overflow:hidden}.input-wrap:focus-within{border-color:#367854}.input-wrap span{font-weight:650;color:#64736b;padding:0 14px;white-space:nowrap}.input-wrap input{border:0;background:none;padding:13px 0;min-width:0;width:100%;font-size:22px;font-weight:700;color:#173f33;outline:none}.input-wrap input:focus-visible{outline:none}.input-wrap input::placeholder{font-weight:500;color:#a2afa6}.input-wrap.suffix input{padding-left:14px}
+.hint{font-size:13px;color:var(--muted);margin:7px 0 0}.group{margin-top:22px}.seg{display:grid;grid-template-columns:1fr 1fr;gap:5px;background:#eaf0eb;border-radius:11px;padding:4px}.seg button,.payment button{min-height:46px;border:1px solid transparent;border-radius:8px;background:transparent;color:#40594d;font-weight:700;font-size:15px}.seg button[aria-pressed="true"]{background:white;color:var(--green);box-shadow:0 1px 5px #123f3620}.payment{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.payment button{border:1px solid #d9e2d9;background:#fff}.payment button[aria-pressed="true"]{background:var(--accent);border-color:#2d7558;color:#174e36}
+.summary{background:#edf5ed;margin:24px 0 0;padding:18px;border-radius:12px;display:flex;gap:18px;justify-content:space-between;flex-wrap:wrap}.summary small{font-size:13px;color:#4c6857}.summary strong{display:block;font-size:clamp(21px,4vw,28px);letter-spacing:-.04em;color:#123f36;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.total{text-align:right}
+.preview{background:#e7eee8}.preview-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:17px;gap:8px}.preview-head h2{margin:0;font-size:17px}.width-label{color:#52685b;font-size:13px;background:#f7faf7;border:1px solid #d6e0d7;border-radius:6px;padding:4px 8px;white-space:nowrap}
+.paper{background:#fff;color:#111;max-width:310px;width:100%;margin:auto;padding:20px 19px 25px;box-shadow:0 4px 14px #173e3420;position:relative}.paper:after{content:"";position:absolute;bottom:-6px;left:0;right:0;height:7px;background:linear-gradient(135deg,#fff 25%,transparent 25%) 0 0/12px 12px,linear-gradient(225deg,#fff 25%,transparent 25%) 0 0/12px 12px}
+.receipt-logo{display:block;width:75%;height:auto;margin:0 auto 12px;filter:grayscale(1)}.paper pre{font-family:"Courier New",monospace;font-size:clamp(11px,3.15vw,13px);line-height:1.48;white-space:pre-wrap;margin:0;text-align:left;font-weight:600;overflow-wrap:anywhere}.actions{margin-top:23px;display:grid;gap:9px}.primary,.secondary,.reset{padding:13px 12px;border:0;border-radius:10px;font-weight:750;min-height:48px}.primary{background:var(--green);color:white}.primary:hover{background:#205a47}.secondary{background:white;border:1px solid #cad7cb;color:var(--green)}.secondary:hover{background:#f3f8f2}.fallbacks{display:grid;grid-template-columns:1fr 1fr;gap:8px}.reset{width:100%;background:transparent;color:#3d594b;border:1px solid #d4ded5;margin-top:10px}.message{font-size:13px;font-weight:600;color:#2f674b;min-height:19px;margin:8px 0 0;text-align:center}.message:empty{display:none}
+footer{margin-top:24px;text-align:center;color:#6b7c70;font-size:13px}footer button{border:0;background:none;color:#215b42;text-decoration:underline;font-weight:650;padding:8px}
+@media(max-width:700px){header{padding:15px 16px}.head-info{font-size:0}.dot{width:10px;height:10px}main{padding:21px 14px 30px}.intro{margin-bottom:17px}.layout{grid-template-columns:1fr;gap:14px}.card{padding:18px;border-radius:15px}.summary{padding:15px}.paper{max-width:310px}.preview .actions{margin-top:25px}}
+@media print{@page{size:58mm auto;margin:0}html,body{background:white;margin:0;padding:0;width:58mm}header,.intro,.sale,.preview-head,.actions,footer,.message{display:none!important}main,.layout,.preview{width:58mm;display:block;margin:0;padding:0;background:white;border:0;box-shadow:none}.paper{max-width:none;width:48mm;margin:0 auto;padding:2mm 0 5mm;box-shadow:none}.paper:after{display:none}.receipt-logo{width:36mm;max-width:100%;margin:0 auto 2mm}.paper pre{font-size:8pt;line-height:1.24;white-space:pre;overflow-wrap:normal;font-weight:400}}
+</style>
+</head>
+<body>
+<header><div class="brand-icon" aria-hidden="true">C</div><div><div class="brand">CM LPG DEMO</div><div class="sub">LPG sales receipts</div></div><div class="head-info"><span class="dot"></span><span id="connection">Ready</span></div></header>
+<main>
+<div class="intro"><h1>New receipt</h1><p>Portfolio demo. Receipts are samples only, not evidence of payment.</p></div>
+<div class="layout">
+<section class="card sale">
+<h2 class="section-title">Sale details</h2>
+<label for="price">Gas price per kg</label>
+<div class="input-wrap"><span>₦</span><input id="price" type="number" inputmode="decimal" min=".01" max="1000000" step=".01" placeholder="Enter price" autocomplete="off"></div>
+<p class="hint">Automatically remembered on this device.</p>
+<fieldset class="group"><legend>Sell by</legend><div class="seg" id="modes"><button type="button" data-mode="kg" aria-pressed="true">Kilograms (kg)</button><button type="button" data-mode="money" aria-pressed="false">Amount (₦)</button></div></fieldset>
+<div class="group"><label id="valueLabel" for="value">Quantity purchased</label><div class="input-wrap suffix" id="valueWrap"><input id="value" type="number" inputmode="decimal" min=".001" step="any" placeholder="0.00" autocomplete="off"><span id="unit">kg</span></div></div>
+<fieldset class="group"><legend>Payment method</legend><div class="payment" id="methods"><button type="button" data-method="Cash" aria-pressed="true">Cash</button><button type="button" data-method="Transfer" aria-pressed="false">Transfer</button><button type="button" data-method="POS" aria-pressed="false">POS</button></div></fieldset>
+<div class="summary" aria-live="polite"><div><small>Gas quantity</small><strong id="quantity">— kg</strong></div><div class="total"><small>Total amount</small><strong id="total">₦0.00</strong></div></div>
+<button type="button" class="reset" id="newSale">Start new receipt</button>
+</section>
+<section class="card preview">
+<div class="preview-head"><h2>Receipt preview</h2><span class="width-label">58 mm</span></div>
+<div class="paper"><div class="receipt-logo" style="font-weight:800;font-size:20px;text-align:center">CM LPG DEMO</div><pre id="receipt"></pre></div>
+<div class="actions">
+<button class="primary" id="rawPrint" disabled>Print with RawBT</button>
+<div class="fallbacks"><button class="secondary" id="systemPrint" disabled>Print / PDF</button><button class="secondary" id="share" disabled>Share / Save</button></div>
+<p class="hint" style="text-align:center">Open in Android Chrome with your printer connected in RawBT. If direct printing fails, use Share / Save or Print / PDF.</p>
+</div>
+<div class="message" id="message" role="status"></div>
+</section>
+</div>
+<footer>Receipts and pricing stay on this device. No account or database.<br><button id="offline">Save offline HTML copy</button></footer>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const storage={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{localStorage.setItem(k,v)}catch{}}};
+const keys={price:'cm-demo-price-v1',device:'cm-demo-device-v1',seq:'cm-demo-seq-v1'};
+let device=storage.get(keys.device);
+if(!device){device=Math.random().toString(36).slice(2,6).toUpperCase().padEnd(4,'0');storage.set(keys.device,device)}
+let mode='kg',method='Cash',number='',date=new Date(),locked=false;
+function newNumber(){let seq=(parseInt(storage.get(keys.seq)||'0',10)||0)+1;storage.set(keys.seq,String(seq));return device+'-'+String(seq).padStart(5,'0')}
+number=newNumber();
+$('price').value=storage.get(keys.price)||'1200';
+const money=n=>Number(n).toLocaleString('en-NG',{minimumFractionDigits:2,maximumFractionDigits:2});
+const kgText=n=>Number(n).toLocaleString('en-NG',{minimumFractionDigits:2,maximumFractionDigits:3});
+const center=s=>' '.repeat(Math.max(0,Math.floor((32-s.length)/2)))+s;
+const row=(a,b)=>a+' '.repeat(Math.max(1,32-a.length-b.length))+b;
+const dash='--------------------------------';
+function calc(){
+  const price=Number($('price').value),value=Number($('value').value);
+  const qty=mode==='kg'?value:value/price;
+  const total=mode==='kg'?Math.round((value*price+Number.EPSILON)*100)/100:Math.round((value+Number.EPSILON)*100)/100;
+  const valid=Number.isFinite(price)&&Number.isFinite(value)&&Number.isFinite(qty)&&Number.isFinite(total)&&price>0&&price<=1000000&&value>0&&qty>=.001&&qty<=100000&&total>=.01&&total<=1000000000;
+  return {price,value,qty,total,valid};
+}
+function textReceipt(c){
+  const d=date.toLocaleDateString('en-GB',{timeZone:'Africa/Lagos'}),t=date.toLocaleTimeString('en-GB',{timeZone:'Africa/Lagos',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:true}).toUpperCase();
+  return [center('CM LPG DEMO'),center('LPG SALES RECEIPT'),center('DEMO - NOT A VALID RECEIPT'),dash,'Receipt: '+number,'Date: '+d,'Time: '+t,dash,'Product: Cooking Gas (LPG)',row('Quantity',c.valid?kgText(c.qty)+' kg':'-- kg'),row('Price per kg',c.price>0?'NGN '+money(c.price):'--'),dash,row('TOTAL',c.valid?'NGN '+money(c.total):'NGN 0.00'),row('Payment',method),dash,center('Thank you for your patronage!'),center('created by CM AUTOMATIONS')].join('\n');
+}
+function render(){
+  const c=calc();
+  $('quantity').textContent=c.valid?kgText(c.qty)+' kg':'— kg';
+  $('total').textContent='₦'+(c.valid?money(c.total):'0.00');
+  $('receipt').textContent=textReceipt(c);
+  for(const id of ['rawPrint','systemPrint','share'])$(id).disabled=!c.valid;
+}
+function changed(){if(locked){date=new Date();number=newNumber();locked=false} else date=new Date();$('message').textContent='';render()}
+function logoCanvas(){
+ const canvas=document.createElement('canvas');
+ canvas.width=384;canvas.height=68;
+ const ctx=canvas.getContext('2d',{willReadFrequently:true});
+ ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);
+ ctx.fillStyle='#000';ctx.font='bold 32px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('CM LPG DEMO',192,34,288);
+ const pixels=ctx.getImageData(0,0,canvas.width,canvas.height);
+ for(let i=0;i<pixels.data.length;i+=4){
+   const l=.2126*pixels.data[i]+.7152*pixels.data[i+1]+.0722*pixels.data[i+2];
+   const v=l<190?0:255;
+   pixels.data[i]=pixels.data[i+1]=pixels.data[i+2]=v;
+ }
+ ctx.putImageData(pixels,0,0);return canvas;
+}
+function thermalPayload(){
+ const logo=logoCanvas(),w=logo.width,h=logo.height,stride=w/8;
+ const pixels=logo.getContext('2d').getImageData(0,0,w,h).data;
+ const bitmap=new Uint8Array(stride*h);
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(pixels[(y*w+x)*4]===0)bitmap[y*stride+(x>>3)]|=128>>(x&7);
+ const header=[27,64,29,118,48,0,stride&255,stride>>8,h&255,h>>8];
+ return btoa(String.fromCharCode(...header,...bitmap)+'\n'+$('receipt').textContent+'\n\n\n');
+}
+function receiptImage(){
+ const logo=logoCanvas(),lines=$('receipt').textContent.split('\n'),canvas=document.createElement('canvas');
+ canvas.width=384;canvas.height=logo.height+20+lines.length*24+20;
+ const ctx=canvas.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(logo,0,0);
+ ctx.fillStyle='#111';ctx.font='18px monospace';ctx.textBaseline='top';
+ lines.forEach((line,i)=>ctx.fillText(line,8,logo.height+16+i*24,368));return canvas;
+}
+function finalize(){if(!calc().valid)return false;if(!locked){date=new Date();locked=true;render()}return true}
+function refreshMode(){document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));$('valueLabel').textContent=mode==='kg'?'Quantity purchased':'Amount paid';$('unit').textContent=mode==='kg'?'kg':'₦'}
+$('price').addEventListener('input',()=>{const p=Number($('price').value);if(p>0&&p<=1000000)storage.set(keys.price,$('price').value);changed()});
+$('value').addEventListener('input',changed);
+document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>{if(mode===b.dataset.mode)return;const c=calc();mode=b.dataset.mode;$('value').value=c.valid?(mode==='money'?c.total.toFixed(2):c.qty.toFixed(3)):'';refreshMode();changed();$('value').focus()}));
+document.querySelectorAll('[data-method]').forEach(b=>b.addEventListener('click',()=>{if(method===b.dataset.method)return;method=b.dataset.method;document.querySelectorAll('[data-method]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.method===method)));changed()}));
+$('newSale').addEventListener('click',()=>{mode='kg';method='Cash';date=new Date();number=newNumber();locked=false;$('value').value='';document.querySelectorAll('[data-method]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.method===method)));refreshMode();render();$('message').textContent='Ready for the next sale.';$('value').focus()});
+$('rawPrint').addEventListener('click',()=>{
+ if(!finalize())return;
+ if(!/Android/i.test(navigator.userAgent)){$('message').textContent='RawBT is for Android. Use Print / PDF or Share / Save on this device.';return}
+ let data;
+ try{data=thermalPayload()}catch{ $('message').textContent='The logo is still loading. Try again or use Print / PDF.';return; }
+ $('message').textContent='Opening RawBT. If it does not open, use Share / Save.';
+ location.href='rawbt:base64,'+data;
+});
+$('systemPrint').addEventListener('click',()=>{if(finalize())window.print()});
+$('share').addEventListener('click',async()=>{
+ if(!finalize())return;
+ try{
+  const canvas=receiptImage();
+  const blob=await new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(new Error('Cannot create image')),'image/png'));
+  const file=new File([blob],'demo-receipt-'+number+'.png',{type:'image/png'});
+  if(navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})){
+    try{await navigator.share({title:'LPG receipt '+number,files:[file]});return}catch(e){if(e.name==='AbortError')return}
+  }
+  const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=file.name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  $('message').textContent='Receipt image saved. Open or share it with RawBT.';
+ }catch{$('message').textContent='Could not prepare the receipt image. Use Print / PDF.'}
+});
+$('offline').addEventListener('click',()=>{
+ const clone=document.documentElement.cloneNode(true);clone.querySelector('#price').removeAttribute('value');clone.querySelector('#value').removeAttribute('value');clone.querySelector('#receipt').textContent='';clone.querySelector('link[rel="manifest"]')?.remove();const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['<!doctype html>\n'+clone.outerHTML],{type:'text/html'}));a.download='cm-lpg-demo.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+});
+function connectivity(){$('connection').textContent=navigator.onLine?'Ready':'Offline';}
+window.addEventListener('online',connectivity);window.addEventListener('offline',connectivity);connectivity();refreshMode();document.querySelectorAll('[data-method]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.method===method)));render();
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body>
+</html>
